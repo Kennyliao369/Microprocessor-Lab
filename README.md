@@ -28,8 +28,21 @@ Cross compilation from x86-archlinux to Jetson-TX2
 ├── Lab3
 │   ├── Lab03_第03組
 │   └── docs.txt
-└── Lab4
-    └── lab04
+│── Lab4
+│   └── lab04
+│── Lab5
+│   │── lab05
+│   └── docs.txt
+│── Lab6
+│   │── Lab06_第03組
+│   └── docs.txt
+│── Lab7
+│   │── Lab07_第03組
+│   └── docs.txt
+└── Lab8
+    │── lab08-1
+    │── lab08-2
+    └── docs.txt
 ```
 
 > `LabXX_第XX組` 目錄放置課程標準作業
