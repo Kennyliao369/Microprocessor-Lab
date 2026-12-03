@@ -1,0 +1,28 @@
+# 編譯
+make                       
+
+# 清空 Log
+sudo dmesg -C              
+
+
+# Project 1
+sudo insmod hellod.ko
+lsmod | grep hellod
+sudo rmmod hellod
+sudo dmesg | tail -n -1
+
+
+# Project 2
+sudo mknod /dev/demo c 60 0                  
+ls -l /dev/demo                              
+sudo dmesg -C
+
+sudo insmod demo.ko
+sudo dmesg | tail -n 1
+sudo ./test
+sudo ./test                                  
+sudo dmesg | tail -n 13
+sudo sh -c 'echo "test123" > /dev/demo'      
+sudo dmesg | tail -n 6                       
+sudo rmmod demo
+sudo dmesg | tail -n 1                       

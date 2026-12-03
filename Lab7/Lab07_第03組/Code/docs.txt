@@ -1,0 +1,149 @@
+# 編譯、掛載
+
+解壓並上傳到 Tx2
+
+```bash
+scp -r ./Lab7 nvidia@192.168.55.1:/tmp/
+ssh nvidia@192.168.55.1
+```
+
+## 1
+
+```bash
+cd /tmp/Lab7/led_driver
+make
+```
+
+```bash
+gcc -Wall -Wextra -O2 -o Lab7 Lab7.c
+```
+
+```bash
+sudo insmod ./demo.ko
+sudo dmesg | tail -n 1
+ls /sys/class/gpio
+```
+
+```bash
+ledmajor=$(awk '$2=="demo" {print $1}' /proc/devices)
+sudo rm -f /dev/demo
+sudo mknod /dev/demo c "$ledmajor" 0
+ls -l /dev/demo
+```
+
+## 2
+
+```bash
+cd /tmp/Lab7/button_driver
+echo 481 | sudo tee /sys/class/gpio/export
+echo in | sudo tee /sys/class/gpio/gpio481/direction
+```
+
+```bash
+watch -n 0.2 cat /sys/class/gpio/gpio481/value
+echo 481 | sudo tee /sys/class/gpio/unexport
+```
+
+```bash
+make
+sudo insmod ./button_irq.ko gpio=481 active_low=1 debounce_ms=30
+sudo dmesg | tail -n 1
+```
+
+## 3
+
+```bash
+cd /tmp/Lab7/adc_driver
+make
+sudo insmod ./spi_demo.ko channel=0
+sudo dmesg | tail -n 1
+```
+
+```bash
+adcmajor=$(awk '$2=="spi_demo" {print $1}' /proc/devices)
+sudo rm -f /dev/spi_demo
+sudo mknod /dev/spi_demo c "$adcmajor" 0
+ls -l /dev/spi_demo
+```
+
+## 4
+
+不用編譯
+
+---
+
+# 驗收
+
+```bash
+lsmod | grep -E '^(demo|spi_demo|button_irq) '
+ls -l /dev/demo /dev/spi_demo
+```
+會列出 demo、spi_demo、button_irq 三行模組資訊。
+會列出兩行 crw-r--r-- 1 root root <major>, 0 ... /dev/demo（另一行是 /dev/spi_demo）。這裡的 major 要和 /proc/devices 裡的一樣。
+
+## 1
+
+```bash
+cd /tmp/Lab7/led_driver
+sudo dmesg -C
+```
+
+```bash
+sudo ./Lab7 LED1 on
+sudo ./Lab7 LED2 on
+sudo ./Lab7 LED3 on
+sudo ./Lab7 LED4 on
+```
+
+```bash
+sudo ./Lab7 LED1 off
+sudo ./Lab7 LED2 off
+sudo ./Lab7 LED3 off
+sudo ./Lab7 LED4 off
+```
+
+```bash
+sudo dmesg
+```
+
+## 2
+
+```bash
+cd /tmp/Lab7/button_driver
+sudo rmmod button_irq
+sudo dmesg -C
+sudo insmod ./button_irq.ko gpio=481 active_low=1 debounce_ms=30
+grep lab_button_irq /proc/interrupts
+```
+
+```bash
+sudo dmesg -w | grep --line-buffered -E 'button_irq|Button Pressed'
+```
+
+```bash
+sudo rmmod button_irq
+grep lab_button_irq /proc/interrupts
+```
+
+## 3
+
+```bash
+cd /tmp/Lab7
+sudo python3 adc_watch.py --interval 0.2
+```
+
+## 4
+
+```bash
+cd /tmp/Lab7
+sudo python3 auto_light.py --led LED1 --low 400 --high 600
+```
+
+---
+
+# 卸載
+
+```bash
+sudo rmmod spi_demo
+sudo rmmod demo
+```
