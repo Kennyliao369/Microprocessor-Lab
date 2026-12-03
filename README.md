@@ -182,7 +182,7 @@ TODO
 
 ### 建制及執行
 
-見 docs.txt
+TODO
 
 ## Lab6: Basic Embedded Linux Driver Design
 
@@ -195,6 +195,10 @@ TODO
 所以呢，本次內容完全由 Claude Opus 產出，下了一次 Prompt 就寫完了
 
 離被 AI 取代的路有更進一步了
+
+### 建制及執行
+
+見 docs.txt
 
 ## Lab7: Caracter Device Driver and GPIO Interrupt
 
