@@ -15,7 +15,7 @@ fn main() -> anyhow::Result<()> {
 
     // led 線程
     let led_handle = thread::spawn(move || -> anyhow::Result<()> {
-        // pin: 13
+        // pin: 15
         let led = Led::new(255)?;
         let mut state = false;
         while let Err(RecvTimeoutError::Timeout) = receiver.recv_timeout(Duration::from_millis(500))
@@ -29,7 +29,11 @@ fn main() -> anyhow::Result<()> {
         Ok(())
     });
 
-    let sum = parallel_summation(1, 50_000_000);
+    // 跑太快了，看不出差別，所以多跑幾次
+    let mut sum = 0;
+    for _ in 0..20000 {
+        sum = parallel_summation(1, 50_000_000);
+    }
 
     drop(sender);
     led_handle.join().unwrap()?;

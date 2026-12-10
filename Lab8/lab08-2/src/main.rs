@@ -29,7 +29,7 @@ fn main() {
         });
 
         let handle_b = s.spawn(move || {
-            // pin: 13
+            // pin: 15
             let led = Led::new(255).unwrap();
             let mut last_toggle = Instant::now();
             let mut led_state = false;
