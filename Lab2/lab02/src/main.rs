@@ -20,7 +20,7 @@ fn main() {
 }
 
 fn run(config: Config) -> Result<(), Box<dyn Error>> {
-    // pin: 7 13 29 33
+    // pin: 7 15 29 33
     let pins: [u32; 4] = [396, 255, 398, 389];
 
     match config {

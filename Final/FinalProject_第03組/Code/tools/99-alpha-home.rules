@@ -1,0 +1,5 @@
+# 讓一般使用者（nvidia）可以存取 MCP3008 的 spidev 與 LCD 的 I2C bus
+# 安裝：sudo cp tools/99-alpha-home.rules /etc/udev/rules.d/
+#       sudo udevadm control --reload-rules && sudo udevadm trigger
+KERNEL=="spidev3.0", MODE="0666"
+KERNEL=="i2c-1", MODE="0666"

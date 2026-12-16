@@ -1,0 +1,17 @@
+# 初次執行，請參考 Code/README.md
+
+
+# 本機 ssh 串流需要安裝
+sudo pacman -S xorg-xauth
+sudo pacman -S xwayland-satellite
+
+
+# 重複執行的步驟
+1. 先插上天線
+2. nmcli 連手機熱點
+3. ssh -X nvidia@192.168.55.1
+4. cd ~/Lab10/Code && bash tools/start.sh 1234
+
+
+# 當 ssh 以外中斷，這可以停止項目
+ssh nvidia@192.168.55.1 'pkill -x alpha-server'
