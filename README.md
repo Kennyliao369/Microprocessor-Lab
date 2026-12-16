@@ -28,21 +28,27 @@ Cross compilation from x86-archlinux to Jetson-TX2
 ├── Lab3
 │   ├── Lab03_第03組
 │   └── docs.txt
-│── Lab4
+├── Lab4
 │   └── lab04
-│── Lab5
-│   │── lab05
+├── Lab5
+│   ├── lab05
 │   └── docs.txt
-│── Lab6
-│   │── Lab06_第03組
+├── Lab6
+│   ├── Lab06_第03組
 │   └── docs.txt
-│── Lab7
-│   │── Lab07_第03組
+├── Lab7
+│   ├── Lab07_第03組
 │   └── docs.txt
-└── Lab8
-    │── lab08-1
-    │── lab08-2
-    └── docs.txt
+├── Lab8
+│   ├── lab08-1
+│   ├── lab08-2
+│   └── docs.txt
+├── Lab9
+│   ├
+│   └
+└── Final
+    ├
+    └
 ```
 
 > `LabXX_第XX組` 目錄放置課程標準作業
@@ -238,6 +244,18 @@ lab08-2: 這個直接拿了 lab08-1 的 led 模組、lab05 的 mcp3008 模組來
 ### 建制及執行
 
 TODO
+
+## Lab9:
+
+### 實作內容
+
+### 建制以及執行
+
+## Final:
+
+### 實作內容
+
+### 建制以及執行
 
 ---
 
